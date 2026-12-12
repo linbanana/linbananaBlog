@@ -81,7 +81,7 @@ window.onload = function(){
 function Followfunction() {
   var x = document.getElementById('follow');
   if (x.style.display === 'none') {
-    x.style.display = 'block';
+    x.style.display = 'flex';
   } else {
     x.style.display = 'none';
   }

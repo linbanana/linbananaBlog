@@ -173,7 +173,7 @@ if((loc.indexOf("index") != -1) || (loc == "")){
 		html_li += "<a href='#' onclick='change_html("+ (i+1) +")' class='btn btn-primary'>看更多 &rarr;</a>";
 		html_li += "</div>";
 
-		html_li += "<div class='card-footer text-muted fa fa-calendar'>"+ datastr[i].date +" by";
+		html_li += "<div class='card-footer text-muted fa fa-calendar'>"+ datastr[i].date +" by ";
 		html_li += "<a href='https://facebook.com/linbanana0803'>巴那那</a>";
 		html_li += "<span class='badge badge-pill badge-primary float-right'>"+ datastr[i].class +"</span>";
 		html_li += "</div>";
