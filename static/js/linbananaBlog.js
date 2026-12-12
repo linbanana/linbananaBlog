@@ -1,46 +1,4 @@
 window.onload = function(){
-  /* filterBtn */
-  $(function(){
-    var setFilter = $('#filterBtn'),
-    filterBtn = setFilter.find('a'),
-    btnAll = $('.allItem'),
-    setList = $('#filterList'),
-    filterList = setList.find('li'),
-    listWidth = filterList.outerWidth('100%');
-
-    filterBtn.click(function(){
-      if(!($(this).hasClass('active'))){
-        var filterClass = $(this).attr('class');
-        // 因filterBtn class有col-6 text-center
-        filterClass = filterClass.replace(" col-6","");
-        filterClass = filterClass.replace(" text-center","");
-
-        filterList.each(function(){
-          if($(this).hasClass(filterClass)){
-            $(this).css({display:'block'}).stop().animate({width:listWidth},1500);
-            $(this).find('*').stop().animate({opacity:'1'},1500);
-          } else {
-            $(this).find('*').stop().animate({opacity:'0'},1000);
-            $(this).stop().animate({width:'100%'},1000,function(){
-              $(this).css({display:'none'});
-            });
-          }
-        });
-        filterBtn.removeClass('active');
-        $(this).addClass('active');
-      }
-    });
-
-    btnAll.click(function(){
-      filterList.each(function(){
-        $(this).css({display:'block'}).stop().animate({width:listWidth},1500);
-        $(this).find('*').stop().animate({opacity:'1'},1500);
-      });
-    });
-
-  });
-  /* filterBtn */
-
   /*facebook*/
   (function(d, s, id) {
    var js, fjs = d.getElementsByTagName(s)[0];

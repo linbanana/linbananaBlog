@@ -78,6 +78,27 @@ include_body('//linbanana.disqus.com/count.js');
 
 function include_index(html){
 	document.getElementById("main").innerHTML += html;
+	initialize_index_filter();
+}
+
+function initialize_index_filter(){
+	var filterButtons = document.getElementById("filterBtn");
+	var filterList = document.getElementById("filterList");
+	if(!filterButtons || !filterList) return;
+
+	filterButtons.addEventListener("click", function(event){
+		var button = event.target.closest("a[data-filter]");
+		if(!button || !filterButtons.contains(button)) return;
+
+		event.preventDefault();
+		var filterClass = button.getAttribute("data-filter");
+		filterButtons.querySelectorAll("a[data-filter]").forEach(function(item){
+			item.classList.toggle("active", item === button);
+		});
+		filterList.querySelectorAll("li").forEach(function(item){
+			item.style.display = filterClass === "ALL" || item.classList.contains(filterClass) ? "" : "none";
+		});
+	});
 }
 
 var loc = window.location.href.replace(window.location.origin + "/","");
@@ -198,9 +219,9 @@ if((loc.indexOf("index") != -1) || (loc == "")){
 	  for(var i=0;i<arr2.length;i++){
 
 	  	if(i == 0){
-	  		html += "<a href='javascript:void(0);' class='allItem active col-12'>"+ arr2[i].name;
+			html += "<a href='javascript:void(0);' data-filter='"+ arr2[i].name +"' class='allItem active col-12'>"+ arr2[i].name;
 	  	}else{
-	  		html += "<a href='javascript:void(0);' class='"+ arr2[i].name +" col-6'>"+ arr2[i].name;
+			html += "<a href='javascript:void(0);' data-filter='"+ arr2[i].name +"' class='"+ arr2[i].name +" col-6'>"+ arr2[i].name;
 	  	}
 
 	  	html += "<span class='badge badge-pill badge-primary float-right'>" + arr2[i].count + "</span>";

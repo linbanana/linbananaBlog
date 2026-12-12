@@ -107,5 +107,11 @@
         "title": "Open WebUI 教學：從安裝到進階應用",
         "url": "article\\content\\2025071001.html",
         "date": "2025/07/10"
+    },
+    {
+        "class": "AI",
+        "title": "Open Terminal 安裝筆記：Windows、WSL2 與 Docker",
+        "url": "article/content/2026121301.html",
+        "date": "2026/12/13"
     }
 ]
